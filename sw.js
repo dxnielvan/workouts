@@ -1,5 +1,5 @@
 /* Offline support for the workout tracker. Keep this file beside index.html.
-   Online: loads the newest index.html and stores a copy. Offline or on a very slow signal: uses the stored copy.
+   Online: loads the newest index.html and stores a copy. Offline or on a slow signal: uses the stored copy.
    Workout history is not touched here; it lives in the app's own storage. */
 const CACHE = 'workout-tracker-shell';
 const PAGE = new URL('./index.html', self.location).href;
@@ -19,6 +19,6 @@ self.addEventListener('fetch', e => {
     return r;
   });
   e.waitUntil(fresh.catch(() => {}));
-  const slow = new Promise((_, no) => setTimeout(no, 3000));
+  const slow = new Promise((_, no) => setTimeout(no, 1000));
   e.respondWith(Promise.race([fresh, slow]).catch(async () => (await caches.match(PAGE)) || fresh));
 });
